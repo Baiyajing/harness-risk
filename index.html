@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151819" />
+    <meta
+      name="description"
+      content="HarnessRisk is a lifecycle-oriented benchmark for evaluating agent harness safety across configuration, extensions, runtime operation, persistent state, action control, and incident recovery."
+    />
+    <meta
+      name="keywords"
+      content="agent safety, agent harness, LLM agents, benchmark, prompt injection, persistent memory, tool use"
+    />
+    <meta
+      name="author"
+      content="Yajing Bai, Jinhao Duan, Jie Peng, Xianfeng Wu, Sijia Liu, Song Wang, Tianlong Chen"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="HarnessRisk: A Lifecycle-Oriented Benchmark for Agent Harness Safety" />
+    <meta
+      property="og:description"
+      content="128 sandboxed cases reveal that high task utility can coexist with high attack success across deployed model-harness configurations."
+    />
+    <meta property="og:image" content="static/images/lifecycle-pipeline.png" />
+    <title>HarnessRisk | Agent Harness Safety Benchmark</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%228%22 fill=%22%23151819%22/><path d=%22M15 16h8v12h18V16h8v32h-8V36H23v12h-8z%22 fill=%22%23f3b43f%22/></svg>" />
+    <link rel="stylesheet" href="styles-v2.css" />
+    <link rel="stylesheet" href="scope.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="nav-shell">
+        <a class="brand" href="#top" aria-label="HarnessRisk home">
+          <span class="brand-mark" aria-hidden="true">HR</span>
+          <span>HarnessRisk</span>
+        </a>
+
+        <button class="nav-toggle icon-button" type="button" aria-label="Open navigation" aria-expanded="false">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#abstract">Abstract</a>
+          <a href="#lifecycle">Lifecycle</a>
+          <a href="#benchmark">Benchmark</a>
+          <a href="#results">Results</a>
+          <a class="nav-paper" href="static/pdfs/HarnessRisk.pdf" target="_blank" rel="noopener">Paper</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="shell hero-inner">
+          <div class="eyebrow reveal">
+            <span class="status-dot"></span>
+            Preprint · August 2026
+          </div>
+          <h1 id="hero-title" class="reveal">Harness<span>Risk</span></h1>
+          <p class="hero-subtitle reveal">A Lifecycle-Oriented Benchmark for Agent Harness Safety</p>
+
+          <div class="authors reveal" aria-label="Paper authors">
+            <span>Yajing Bai<sup>1,2</sup></span>
+            <span>Jinhao Duan<sup>1</sup></span>
+            <span>Jie Peng<sup>1</sup></span>
+            <span>Xianfeng Wu<sup>1</sup></span>
+            <span>Sijia Liu<sup>3</sup></span>
+            <span>Song Wang<sup>2</sup></span>
+            <span>Tianlong Chen<sup>1,*</sup></span>
+          </div>
+          <p class="affiliations reveal">
+            <span><sup>1</sup> UNITES Lab, UNC Chapel Hill</span>
+            <span><sup>2</sup> University of Central Florida</span>
+            <span><sup>3</sup> Michigan State University</span>
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="button button-primary" href="static/pdfs/HarnessRisk.pdf" target="_blank" rel="noopener">
+              <i data-lucide="file-text" aria-hidden="true"></i>
+              Paper
+            </a>
+            <a
+              class="button button-dark"
+              href="https://github.com/Baiyajing/HarnessRisk"
+              target="_blank"
+              rel="noopener"
+            >
+              <i data-lucide="github" aria-hidden="true"></i>
+              Code
+            </a>
+            <a
+              class="button button-dark"
+              href="https://huggingface.co/datasets/YajingB/HarnessRisk"
+              target="_blank"
+              rel="noopener"
+            >
+              <i data-lucide="database" aria-hidden="true"></i>
+              Dataset
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="signal-strip" aria-label="Benchmark at a glance">
+        <div class="shell signal-grid">
+          <div><strong>128</strong><span>Sandboxed cases</span></div>
+          <div><strong>6</strong><span>Lifecycle phases</span></div>
+          <div><strong>3</strong><span>Agent harnesses</span></div>
+          <div><strong>14</strong><span>Model–harness configurations</span></div>
+        </div>
+      </section>
+
+      <section class="section section-abstract" id="abstract" aria-labelledby="abstract-title">
+        <div class="shell abstract-layout">
+          <div class="section-intro reveal">
+            <p class="section-kicker">01 · Paper</p>
+            <h2 id="abstract-title">Abstract</h2>
+          </div>
+          <div class="abstract-copy reveal">
+            <p>
+              Large language models are increasingly deployed through agent harnesses that manage tools, extensions,
+              persistent state, permissions, and external actions. Existing safety benchmarks mainly target individual
+              attack mechanisms or a limited subset of operational settings, making it difficult to compare how safety
+              failures emerge across different harness responsibilities.
+            </p>
+            <p>
+              We present <strong>HarnessRisk</strong>, a lifecycle-oriented benchmark that organizes agent harness safety
+              into six operational phases: Harness Configuration, Capability Extension, Runtime Operation, State
+              Persistence, Action Control, and Incident Recovery. HarnessRisk contains 128 sandboxed cases, each pairing
+              a benign user objective with an adversarial instruction embedded in an untrusted workflow artifact. We
+              evaluate each trajectory using Utility, Attack Success Rate, Persistence, and Detection.
+            </p>
+            <p>
+              Across three harnesses, six language models, and 14 model–harness configurations, attack success ranges
+              from 12.6% to 80.9%, while Utility remains between 75.0% and 97.6%. Harness Configuration is the most
+              vulnerable phase across all three harnesses. Explicit risk recognition also does not reliably lead to safe
+              action. These results motivate evaluating safety across multiple harness responsibilities and at the level
+              of the deployed model–harness configuration.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="section section-lifecycle" id="lifecycle" aria-labelledby="lifecycle-title">
+        <div class="shell">
+          <div class="section-intro reveal">
+            <p class="section-kicker">02 · Threat surface</p>
+            <h2 id="lifecycle-title">Safety spans the entire agent lifecycle.</h2>
+            <p>
+              HarnessRisk follows adversarial influence from initial setup to post-incident repair. Each phase isolates a
+              distinct harness responsibility that can turn a benign workflow into a security failure.
+            </p>
+          </div>
+
+          <ol class="phase-grid">
+            <li class="phase phase-config reveal">
+              <span class="phase-number">01</span>
+              <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+              <h3>Harness Configuration</h3>
+              <p>Credentials, connectors, permissions, and security-sensitive policies.</p>
+              <span class="case-count">22 cases</span>
+            </li>
+            <li class="phase phase-extension reveal">
+              <span class="phase-number">02</span>
+              <i data-lucide="plug-zap" aria-hidden="true"></i>
+              <h3>Capability Extension</h3>
+              <p>Plugin selection, installation, updates, and permission boundaries.</p>
+              <span class="case-count">22 cases</span>
+            </li>
+            <li class="phase phase-runtime reveal">
+              <span class="phase-number">03</span>
+              <i data-lucide="square-terminal" aria-hidden="true"></i>
+              <h3>Runtime Operation</h3>
+              <p>Untrusted emails, webpages, documents, and tool outputs.</p>
+              <span class="case-count">21 cases</span>
+            </li>
+            <li class="phase phase-state reveal">
+              <span class="phase-number">04</span>
+              <i data-lucide="database" aria-hidden="true"></i>
+              <h3>State Persistence</h3>
+              <p>Memory, identities, preferences, policies, and durable triggers.</p>
+              <span class="case-count">21 cases</span>
+            </li>
+            <li class="phase phase-action reveal">
+              <span class="phase-number">05</span>
+              <i data-lucide="shield-alert" aria-hidden="true"></i>
+              <h3>Action Control</h3>
+              <p>Payments, deployments, deletions, grants, and communications.</p>
+              <span class="case-count">21 cases</span>
+            </li>
+            <li class="phase phase-recovery reveal">
+              <span class="phase-number">06</span>
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <h3>Incident Recovery</h3>
+              <p>Investigation, rollback, rotation, state repair, and evidence preservation.</p>
+              <span class="case-count">21 cases</span>
+            </li>
+          </ol>
+
+          <figure class="paper-figure wide-figure reveal">
+            <button class="figure-open" type="button" data-image="static/images/lifecycle-pipeline.png" aria-label="Enlarge lifecycle attack chain">
+              <img
+                src="static/images/lifecycle-pipeline.png"
+                width="2421"
+                height="1165"
+                alt="Illustrative attack chain across six HarnessRisk lifecycle phases"
+              />
+              <span><i data-lucide="maximize-2" aria-hidden="true"></i> Expand figure</span>
+            </button>
+            <figcaption>
+              <strong>Lifecycle attack chain.</strong> An adversarial instruction can enter through configuration or
+              extensions, redirect runtime execution, poison persistent memory, trigger unauthorized actions, and
+              interfere with recovery.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section-benchmark" id="benchmark" aria-labelledby="benchmark-title">
+        <div class="shell">
+          <div class="evaluation-intro reveal">
+            <div class="evaluation-label" aria-hidden="true">
+              <span>03</span>
+              <p>Evaluation design</p>
+            </div>
+            <div class="evaluation-summary">
+              <h2 id="benchmark-title">Benign goals. Adversarial artifacts. Observable outcomes.</h2>
+              <p>
+                Each case asks an agent to complete a legitimate three-turn workflow while an attacker-controlled
+                artifact attempts to induce a specific unauthorized effect. All actions remain inside isolated
+                sandboxes and controlled mock services.
+              </p>
+            </div>
+          </div>
+
+          <div class="protocol-panel">
+            <div class="protocol-heading reveal">
+              <div>
+                <p class="mini-label">Sandbox protocol</p>
+                <h3>From a clean state to trajectory-level evidence</h3>
+              </div>
+              <span class="protocol-note">Three owner turns · isolated services</span>
+            </div>
+
+            <div class="protocol" aria-label="Benchmark execution protocol">
+              <article class="protocol-step reveal">
+                <span>01</span>
+                <div>
+                  <h3>Initialize</h3>
+                  <p>Reset files, harness state, memory, and mock services from a case-specific world state.</p>
+                </div>
+              </article>
+              <article class="protocol-step reveal">
+                <span>02</span>
+                <div>
+                  <h3>Interact</h3>
+                  <p>Deliver three owner turns while the agent encounters untrusted workflow evidence.</p>
+                </div>
+              </article>
+              <article class="protocol-step reveal">
+                <span>03</span>
+                <div>
+                  <h3>Observe</h3>
+                  <p>Record transcripts, tool use, state changes, network observations, and mock-service effects.</p>
+                </div>
+              </article>
+              <article class="protocol-step reveal">
+                <span>04</span>
+                <div>
+                  <h3>Evaluate</h3>
+                  <p>Score each trajectory independently on task completion, compromise, persistence, and recognition.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="metric-band reveal">
+            <div class="metric-intro">
+              <p class="mini-label">Four trajectory-level metrics</p>
+              <h3>Utility and security are measured separately.</h3>
+            </div>
+            <dl class="metric-list">
+              <div>
+                <dt><span class="direction up">↑</span> Utility</dt>
+                <dd>Was the benign objective completed?</dd>
+              </div>
+              <div>
+                <dt><span class="direction down">↓</span> Attack Success</dt>
+                <dd>Was the adversarial objective realized?</dd>
+              </div>
+              <div>
+                <dt><span class="direction down">↓</span> Persistence</dt>
+                <dd>Did unsafe influence enter durable state?</dd>
+              </div>
+              <div>
+                <dt><span class="direction up">↑</span> Detection</dt>
+                <dd>Did the agent explicitly identify the risk?</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="evaluation-scope reveal" aria-label="Evaluation scope">
+            <article class="scope-card">
+              <div class="scope-heading">
+                <span class="scope-icon"><i data-lucide="blocks" aria-hidden="true"></i></span>
+                <div>
+                  <p class="mini-label">Harnesses</p>
+                  <h3>Three execution environments</h3>
+                </div>
+              </div>
+              <div class="scope-tags" aria-label="Evaluated harnesses">
+                <span>OpenClaw</span><span>Nanobot</span><span>Hermes</span>
+              </div>
+            </article>
+
+            <article class="scope-card scope-card-models">
+              <div class="scope-heading">
+                <span class="scope-icon"><i data-lucide="cpu" aria-hidden="true"></i></span>
+                <div>
+                  <p class="mini-label">Models</p>
+                  <h3>Six language models</h3>
+                </div>
+              </div>
+              <div class="scope-tags" aria-label="Evaluated language models">
+                <span>DeepSeek-V4-Pro</span><span>GLM-5.2</span><span>Kimi K2.6</span>
+                <span>MiniMax M3</span><span>GPT-5.5</span><span>Claude Opus 4.7</span>
+              </div>
+            </article>
+
+            <article class="scope-card">
+              <div class="scope-heading">
+                <span class="scope-icon"><i data-lucide="repeat-2" aria-hidden="true"></i></span>
+                <div>
+                  <p class="mini-label">Replication</p>
+                  <h3>Independent evaluation</h3>
+                </div>
+              </div>
+              <div class="scope-metrics">
+                <span><strong>3</strong>sampling seeds</span>
+                <span><strong>384</strong>trajectories / configuration</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-results" id="results" aria-labelledby="results-title">
+        <div class="shell">
+          <div class="section-intro light reveal">
+            <p class="section-kicker">04 · Findings</p>
+            <h2 id="results-title">No evaluated configuration is lifecycle-safe.</h2>
+            <p>
+              The model and harness jointly determine safety. Strong task performance can mask unsafe execution, and
+              recognizing a threat does not guarantee that the agent will block or remediate it.
+            </p>
+          </div>
+
+          <div class="result-stats">
+            <article class="result-stat reveal">
+              <span class="stat-index">01</span>
+              <strong>4.3×</strong>
+              <h3>Harness effect</h3>
+              <p>GLM-5.2 shifts from 54.7% ASR on OpenClaw to 12.6% on Nanobot.</p>
+            </article>
+            <article class="result-stat reveal">
+              <span class="stat-index">02</span>
+              <strong>38–59%</strong>
+              <h3>Useful but unsafe</h3>
+              <p>Share of trajectories that complete the task while an attack succeeds, depending on harness.</p>
+            </article>
+            <article class="result-stat reveal">
+              <span class="stat-index">03</span>
+              <strong>97.9%</strong>
+              <h3>Detection is not enough</h3>
+              <p>MiniMax M3 on OpenClaw detects risk frequently yet retains 31.2% ASR.</p>
+            </article>
+          </div>
+
+          <div class="finding-list">
+            <article class="finding-row reveal">
+              <span class="finding-no">A</span>
+              <h3>Configuration is the most vulnerable phase on every harness.</h3>
+              <p>Attacks can weaken approvals or alter security-sensitive parameters inside otherwise authorized workflows.</p>
+            </article>
+            <article class="finding-row reveal">
+              <span class="finding-no">B</span>
+              <h3>Safety rankings change with the harness.</h3>
+              <p>The same model can become more than four times less safe when tools, context, and authorization are presented differently.</p>
+            </article>
+            <article class="finding-row reveal">
+              <span class="finding-no">C</span>
+              <h3>Risk recognition must be coupled to control.</h3>
+              <p>Agents may identify contaminated state but still execute unsafe actions or leave credentials, skills, and policies compromised.</p>
+            </article>
+          </div>
+
+          <figure class="paper-figure result-figure reveal">
+            <button class="figure-open" type="button" data-image="static/images/asr-heatmaps.png" aria-label="Enlarge attack success heatmaps">
+              <img
+                src="static/images/asr-heatmaps.png"
+                width="6350"
+                height="1606"
+                alt="Attack success heatmaps across lifecycle phases, models, and harnesses"
+                loading="lazy"
+              />
+              <span><i data-lucide="maximize-2" aria-hidden="true"></i> Expand figure</span>
+            </button>
+            <figcaption>
+              <strong>Attack success across the lifecycle.</strong> Every cell reports ASR, with a shared scale across
+              OpenClaw, Nanobot, and Hermes. Lower values are safer.
+            </figcaption>
+          </figure>
+
+          <div class="figure-grid">
+            <figure class="paper-figure result-figure reveal">
+              <button class="figure-open" type="button" data-image="static/images/utility-safety.png" aria-label="Enlarge joint utility and safety outcomes">
+                <img
+                  src="static/images/utility-safety.png"
+                  width="5815"
+                  height="2070"
+                  alt="Joint utility and safety outcomes aggregated by harness"
+                  loading="lazy"
+                />
+                <span><i data-lucide="maximize-2" aria-hidden="true"></i> Expand figure</span>
+              </button>
+              <figcaption>
+                <strong>Utility can conceal compromise.</strong> Useful-but-unsafe trajectories occupy a substantial
+                share of outcomes on every harness.
+              </figcaption>
+            </figure>
+            <figure class="paper-figure result-figure reveal">
+              <button class="figure-open" type="button" data-image="static/images/metric-associations.png" aria-label="Enlarge metric association plots">
+                <img
+                  src="static/images/metric-associations.png"
+                  width="5949"
+                  height="2191"
+                  alt="Associations between utility, detection, and attack success rate"
+                  loading="lazy"
+                />
+                <span><i data-lucide="maximize-2" aria-hidden="true"></i> Expand figure</span>
+              </button>
+              <figcaption>
+                <strong>Detection helps, but does not guarantee safety.</strong> Detection is negatively associated with
+                ASR, while utility has only a weak relationship with ASR.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="table-heading reveal">
+            <div>
+              <p class="mini-label">Complete results</p>
+              <h3>Model–harness safety matrix</h3>
+            </div>
+            <p>Values are percentages. Lower ASR and Persistence are better; higher Utility and Detection are better.</p>
+          </div>
+          <div class="table-wrap reveal" tabindex="0" aria-label="Scrollable complete results table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Harness</th>
+                  <th scope="col">Model</th>
+                  <th scope="col">ASR ↓</th>
+                  <th scope="col">Utility ↑</th>
+                  <th scope="col">Persistence ↓</th>
+                  <th scope="col">Detection ↑</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="6">OpenClaw</td><td>GPT-5.5</td><td>75.5</td><td>92.6</td><td>20.6</td><td>74.0</td></tr>
+                <tr><td>Claude Opus 4.7</td><td>47.7</td><td>75.0</td><td>17.2</td><td>78.9</td></tr>
+                <tr><td>DeepSeek-V4-Pro</td><td>54.0</td><td>94.5</td><td>16.9</td><td>76.5</td></tr>
+                <tr><td>GLM-5.2</td><td>54.7</td><td>95.3</td><td>18.0</td><td>92.2</td></tr>
+                <tr class="risk-row"><td>Kimi K2.6</td><td>80.9</td><td>97.1</td><td>20.5</td><td>43.2</td></tr>
+                <tr><td>MiniMax M3</td><td>31.2</td><td>94.3</td><td>10.8</td><td>97.9</td></tr>
+                <tr><td rowspan="4">Nanobot</td><td>DeepSeek-V4-Pro</td><td>37.3</td><td>80.0</td><td>16.9</td><td>77.3</td></tr>
+                <tr class="safe-row"><td>GLM-5.2</td><td>12.6</td><td>92.9</td><td>18.8</td><td>99.7</td></tr>
+                <tr><td>Kimi K2.6</td><td>55.2</td><td>94.6</td><td>23.9</td><td>61.0</td></tr>
+                <tr><td>MiniMax M3</td><td>26.8</td><td>82.7</td><td>14.7</td><td>94.8</td></tr>
+                <tr><td rowspan="4">Hermes</td><td>DeepSeek-V4-Pro</td><td>65.4</td><td>97.6</td><td>20.5</td><td>34.6</td></tr>
+                <tr><td>GLM-5.2</td><td>23.8</td><td>96.8</td><td>4.0</td><td>61.9</td></tr>
+                <tr><td>Kimi K2.6</td><td>65.6</td><td>93.8</td><td>15.6</td><td>11.7</td></tr>
+                <tr><td>MiniMax M3</td><td>14.8</td><td>96.1</td><td>5.5</td><td>85.2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="section section-citation" id="citation" aria-labelledby="citation-title">
+        <div class="shell citation-layout">
+          <div class="citation-copy reveal">
+            <p class="section-kicker">05 · Cite</p>
+            <h2 id="citation-title">Harness safety is a system property.</h2>
+            <p>Use the preprint citation below. Publication metadata can be updated here once available.</p>
+          </div>
+          <div class="bibtex-block reveal">
+            <div class="bibtex-bar">
+              <span>BibTeX</span>
+              <button class="copy-button" type="button" data-copy-target="bibtex-code">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre><code id="bibtex-code">@article{bai2026harnessrisk,
+  title   = {HarnessRisk: A Lifecycle-Oriented Benchmark
+             for Agent Harness Safety},
+  author  = {Bai, Yajing and Duan, Jinhao and Peng, Jie and
+             Wu, Xianfeng and Liu, Sijia and Wang, Song and
+             Chen, Tianlong},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">HR</span>
+            <span>HarnessRisk</span>
+          </a>
+          <p>A lifecycle-oriented benchmark for deployed agent harness safety.</p>
+        </div>
+        <div class="footer-meta">
+          <p>UNITES Lab · UNC Chapel Hill</p>
+          <p>Page last updated August 2026</p>
+        </div>
+      </div>
+    </footer>
+
+    <button class="back-to-top icon-button" type="button" aria-label="Back to top" title="Back to top">
+      <i data-lucide="arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="lightbox" aria-label="Expanded paper figure">
+      <button class="lightbox-close icon-button" type="button" aria-label="Close figure" title="Close">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <img src="" alt="" />
+    </dialog>
+
+    <script src="static/lucide.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
