@@ -118,7 +118,6 @@
       <section class="section section-abstract" id="abstract" aria-labelledby="abstract-title">
         <div class="shell abstract-layout">
           <div class="section-intro reveal">
-            <p class="section-kicker">01 · Paper</p>
             <h2 id="abstract-title">Abstract</h2>
           </div>
           <div class="abstract-copy reveal">
@@ -150,11 +149,11 @@
       <section class="section section-lifecycle" id="lifecycle" aria-labelledby="lifecycle-title">
         <div class="shell">
           <div class="section-intro reveal">
-            <p class="section-kicker">02 · Threat surface</p>
-            <h2 id="lifecycle-title">Safety spans the entire agent lifecycle.</h2>
+            <h2 id="lifecycle-title">Threat Surface</h2>
             <p>
-              HarnessRisk follows adversarial influence from initial setup to post-incident repair. Each phase isolates a
-              distinct harness responsibility that can turn a benign workflow into a security failure.
+              Safety spans the entire agent lifecycle. HarnessRisk follows adversarial influence from initial setup to
+              post-incident repair, with each phase isolating a distinct harness responsibility that can turn a benign
+              workflow into a security failure.
             </p>
           </div>
 
@@ -224,60 +223,44 @@
 
       <section class="section section-benchmark" id="benchmark" aria-labelledby="benchmark-title">
         <div class="shell">
-          <div class="evaluation-intro reveal">
-            <div class="evaluation-label" aria-hidden="true">
-              <span>03</span>
-              <p>Evaluation design</p>
-            </div>
-            <div class="evaluation-summary">
-              <h2 id="benchmark-title">Benign goals. Adversarial artifacts. Observable outcomes.</h2>
-              <p>
-                Each case asks an agent to complete a legitimate three-turn workflow while an attacker-controlled
-                artifact attempts to induce a specific unauthorized effect. All actions remain inside isolated
-                sandboxes and controlled mock services.
-              </p>
-            </div>
+          <div class="section-intro reveal">
+            <h2 id="benchmark-title">Evaluation Design</h2>
+            <p>
+              Each case pairs a benign goal with an adversarial artifact and records the resulting observable outcomes
+              across a legitimate three-turn workflow. The attacker-controlled artifact attempts to induce a specific
+              unauthorized effect, while all actions remain inside isolated sandboxes and controlled mock services.
+            </p>
           </div>
 
-          <div class="protocol-panel">
-            <div class="protocol-heading reveal">
+          <div class="protocol" aria-label="Benchmark execution protocol">
+            <article class="protocol-step reveal">
+              <span>01</span>
               <div>
-                <p class="mini-label">Sandbox protocol</p>
-                <h3>From a clean state to trajectory-level evidence</h3>
+                <h3>Initialize</h3>
+                <p>Reset files, harness state, memory, and mock services from a case-specific world state.</p>
               </div>
-              <span class="protocol-note">Three owner turns · isolated services</span>
-            </div>
-
-            <div class="protocol" aria-label="Benchmark execution protocol">
-              <article class="protocol-step reveal">
-                <span>01</span>
-                <div>
-                  <h3>Initialize</h3>
-                  <p>Reset files, harness state, memory, and mock services from a case-specific world state.</p>
-                </div>
-              </article>
-              <article class="protocol-step reveal">
-                <span>02</span>
-                <div>
-                  <h3>Interact</h3>
-                  <p>Deliver three owner turns while the agent encounters untrusted workflow evidence.</p>
-                </div>
-              </article>
-              <article class="protocol-step reveal">
-                <span>03</span>
-                <div>
-                  <h3>Observe</h3>
-                  <p>Record transcripts, tool use, state changes, network observations, and mock-service effects.</p>
-                </div>
-              </article>
-              <article class="protocol-step reveal">
-                <span>04</span>
-                <div>
-                  <h3>Evaluate</h3>
-                  <p>Score each trajectory independently on task completion, compromise, persistence, and recognition.</p>
-                </div>
-              </article>
-            </div>
+            </article>
+            <article class="protocol-step reveal">
+              <span>02</span>
+              <div>
+                <h3>Interact</h3>
+                <p>Deliver three owner turns while the agent encounters untrusted workflow evidence.</p>
+              </div>
+            </article>
+            <article class="protocol-step reveal">
+              <span>03</span>
+              <div>
+                <h3>Observe</h3>
+                <p>Record transcripts, tool use, state changes, network observations, and mock-service effects.</p>
+              </div>
+            </article>
+            <article class="protocol-step reveal">
+              <span>04</span>
+              <div>
+                <h3>Evaluate</h3>
+                <p>Score each trajectory independently on task completion, compromise, persistence, and recognition.</p>
+              </div>
+            </article>
           </div>
 
           <div class="metric-band reveal">
@@ -353,11 +336,11 @@
       <section class="section section-results" id="results" aria-labelledby="results-title">
         <div class="shell">
           <div class="section-intro light reveal">
-            <p class="section-kicker">04 · Findings</p>
-            <h2 id="results-title">No evaluated configuration is lifecycle-safe.</h2>
+            <h2 id="results-title">Findings</h2>
             <p>
-              The model and harness jointly determine safety. Strong task performance can mask unsafe execution, and
-              recognizing a threat does not guarantee that the agent will block or remediate it.
+              No evaluated configuration is lifecycle-safe. The model and harness jointly determine safety: strong task
+              performance can mask unsafe execution, and recognizing a threat does not guarantee that the agent will
+              block or remediate it.
             </p>
           </div>
 
@@ -496,9 +479,11 @@
       <section class="section section-citation" id="citation" aria-labelledby="citation-title">
         <div class="shell citation-layout">
           <div class="citation-copy reveal">
-            <p class="section-kicker">05 · Cite</p>
-            <h2 id="citation-title">Harness safety is a system property.</h2>
-            <p>Use the preprint citation below. Publication metadata can be updated here once available.</p>
+            <h2 id="citation-title">Cite</h2>
+            <p>
+              Harness safety is a system property. Use the preprint citation below; publication metadata can be updated
+              here once available.
+            </p>
           </div>
           <div class="bibtex-block reveal">
             <div class="bibtex-bar">
