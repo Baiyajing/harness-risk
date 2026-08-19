@@ -17,4 +17,4 @@ The resource buttons in `index.html` point to:
 - Code: <https://github.com/Baiyajing/HarnessRisk>
 - Dataset: <https://huggingface.co/datasets/YajingB/HarnessRisk>
 
-The paper button already points to `static/pdfs/HarnessRisk.pdf`.
+The paper button points to the arXiv page: <https://arxiv.org/abs/2608.17597>.
